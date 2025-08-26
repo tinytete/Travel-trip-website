@@ -1,0 +1,219 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  /* ให้ครอบคลุมทั้งหน้าจอ */
+  font-family: 'Arial', sans-serif;
+  background: url('BG.jpg') no-repeat center top;
+  background-attachment: scroll; /* ให้ภาพพื้นหลังเลื่อนตามการเลื่อนหน้าจอ */
+  background-size: cover;
+}
+
+.banner {
+  position: relative;
+  width: 100%;
+  height: 120px;
+  left: 0;
+  top: 0;
+  background: url('banner.jpg') no-repeat center center;
+  background-size: cover;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start; /* จัดปุ่มให้อยู่ด้านบน */
+  padding-right: 20px;
+  padding-top: 84px; /* เพิ่มระยะห่างจากด้านบน */
+}
+
+.button-container {
+  position: absolute;
+  right: 20px;
+  top: 79.85px;  /* ขยับปุ่มขึ้นจากขอบบน */
+  display: flex;
+  gap: -10px;  /* ลดช่องว่างระหว่างปุ่ม */
+  z-index: 10;
+}
+
+button {
+  font-size: 16px;
+  padding: 12px 40px;  /* เพิ่มความกว้างของปุ่ม */
+  margin: 0;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background-color: #38809f;
+  color: #333;
+  border: none;
+  border-radius: 15px 15px 0 0;  /* ขอบบนมีความโค้ง, ขอบล่างเหลี่ยม */
+  height: 40px;  /* ความสูงของปุ่ม */
+  margin-bottom: 0px;  /* ขอบล่างไม่ขยับ */
+  display: flex;
+  justify-content: center;  /* จัดตำแหน่งตัวอักษรแนวนอน */
+  align-items: center;  /* จัดตำแหน่งตัวอักษรแนวตั้ง */
+}
+
+button#button1 {
+  font-size: 16px;
+  padding-top: 10px;  /* ขอบบนเริ่มต้น */
+}
+
+button#button1.active {
+  font-size: 20px;  /* ปรับขนาดตัวอักษร */
+  padding-top: 20px;  /* ขอบบนยกขึ้นเมื่อกด */
+  background-color: #79AFC7;
+  color: white;
+  transform: translateY(-10px);  /* ยกปุ่มขึ้นจากขอบบน */
+  box-shadow: 0 2px 0 0 #79AFC7;  /* ขอบล่างตรงเท่ากับปุ่มที่ไม่ได้กด */
+  height: 50px;  /* เพิ่มความสูงให้กับปุ่มที่ถูกกด */
+}
+
+button#button2 {
+  font-size: 16px;
+  padding-top: 10px;  /* ขอบบนเริ่มต้น */
+}
+
+button#button2.active {
+  font-size: 20px;  /* ปรับขนาดตัวอักษร */
+  padding-top: 20px;  /* ขอบบนยกขึ้นเมื่อกด */
+  background-color: #79AFC7;
+  color: white;
+  transform: translateY(-10px);  /* ยกปุ่มขึ้นจากขอบบน */
+  box-shadow: 0 2px 0 0 #79AFC7;  /* ขอบล่างตรงเท่ากับปุ่มที่ไม่ได้กด */
+  height: 50px;  /* เพิ่มความสูงให้กับปุ่มที่ถูกกด */
+}
+
+button.active {
+  background-color: #79AFC7;
+  color: white;
+}
+
+
+.horizontal-box {
+  position: absolute;
+  width: 800px; /* ความกว้างของกล่อง */
+  height: 100px; /* ความสูงของกล่อง (แนวนอน) */
+  left: 15%; /* ขอบด้านซ้ายไม่ชิดมาก */
+  top: 29.5%; /* วางอยู่กลางหน้าจอในแนวตั้ง */
+  transform: translateY(-50%); /* ย้ายขึ้นลงเพื่อให้ตรงกลาง */
+  background: rgba(253, 244, 232, 0.5); /* สี FDF4E8 โปร่งแสง 50% */
+  border-radius: 10px; /* ขอบมน */
+  border: 2px solid #E6CAA5;
+  display: flex;
+  justify-content: center; /* จัดข้อความกลางแนวนอน */
+  align-items: center; /* จัดข้อความกลางแนวตั้ง */
+}
+.box-text {
+  font-family: 'Inter', sans-serif; /* ฟอนต์ */
+  font-size: 70px; /* ขนาดฟอนต์ */
+  color: #202B64; /* สีตัวหนังสือ */
+  font-weight: bold; /* ตัวหนา */
+}
+.rectangle {
+  position: absolute;
+  width: 350px;
+  /* ความกว้างของกล่อง */
+  height: 450px;
+  /* ความสูงของกล่อง (เพิ่มจากเดิมเพื่อให้พอสำหรับ dropdown ใหม่) */
+  right: 2%;
+  /* ชิดขอบขวา */
+  top: 55%;
+  /* วางอยู่กลางหน้าจอในแนวตั้ง */
+  transform: translateY(-50%);
+  /* ย้ายขึ้นลงเพื่อให้ตรงกลาง */
+  background: rgba(253, 244, 232, 0.9); 
+  border: 2px solid #E6CAA5;
+  /* ขอบกล่องสี #E6CAA5 */
+  border-radius: 10px;
+  /* มุมโค้ง */
+  display: flex;
+  flex-direction: column;
+  /* วางเนื้อหาในแนวตั้ง */
+  justify-content: flex-start;
+  align-items: center;
+  /* จัดกลางแนวนอน */
+  font-family: 'Inter', sans-serif;
+  font-size: 24px;
+  color: #202B64;
+  padding-top: 20px;
+  /* เพิ่มระยะห่างจากด้านบน */
+  font-weight: bold;
+  /* ทำข้อความตัวหนา */
+}
+
+.rectangle>div:first-child {
+  margin-bottom: 50px;
+  /* เพิ่มระยะห่างจากข้อความ "Plan Your Trip" */
+}
+
+.form-container {
+  width: 80%;
+  /* ความกว้างของฟอร์ม */
+  display: flex;
+  /* ใช้ flexbox เพื่อจัดวางในแนวนอน */
+  align-items: center;
+  /* จัดกลางในแนวตั้ง */
+  justify-content: space-between;
+  /* เว้นระยะห่างระหว่าง label และ select */
+  margin-top: 10px;
+  /* ระยะห่างจากข้อความ Plan Your Trip */
+}
+
+label {
+  font-size: 18px;
+  color: #202B64;
+  margin-right: 10px;
+  /* เว้นระยะห่างจาก dropdown */
+}
+
+select {
+  width: 48%;
+  /* กำหนดให้ dropdown ทั้งสองมีความกว้างเท่ากัน */
+  padding: 10px;
+  font-size: 16px;
+  border-radius: 5px;
+  border: 1px solid #E6CAA5;
+  background-color: #fff;
+}
+
+.select-container {
+  width: 100%;
+  /* ความกว้างของฟอร์ม */
+  display: flex;
+  /* ใช้ flexbox เพื่อจัดวาง dropdown ให้อยู่ในบรรทัดเดียวกัน */
+  justify-content: space-between;
+  /* ให้ระยะห่างระหว่าง dropdown */
+  margin-top: 15px;
+  /* เว้นระยะห่างจาก dropdown จังหวัด */
+}
+
+.select-container .form-container {
+  width: 48%;
+  /* ปรับให้ dropdown ทั้งสองมีขนาดใกล้เคียงกัน */
+}
+
+.next-button-container {
+  margin-top: 195px; /* เพิ่มระยะห่างจากด้านบน (ปรับเพิ่มจากเดิม) */
+  width: 80%;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.next-button {
+  padding: 10px 20px;
+  background-color: #fff;
+  color: #202B64;
+  border: 2px solid #E6CAA5;
+  border-radius: 10px;
+  font-size: 18px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.next-button:hover {
+  background-color: #E6CAA5;
+}
+.button.plan-your-trip.active {
+  background-color: #ff9800; /* เปลี่ยนสีปุ่มเมื่อ active */
+  color: white;
+  border: 2px solid #ff9800;
+}
